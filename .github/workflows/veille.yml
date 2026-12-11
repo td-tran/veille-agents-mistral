@@ -23,14 +23,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Veille IA (JSON)
-        run: python -m agents.veille_ia
-
-      - name: Veille Cybersécurité (JSON)
-        run: python -m agents.veille_cyber
-
-      - name: Génération HTML dans /veille
-        run: python -m agents.veille_html
+      - name: Orchestration des 3 agents (veille IA, veille cyber, HTML)
+        run: python -m agents.orchestrateur
 
       - name: Commit des résultats
         run: |

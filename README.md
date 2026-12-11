@@ -15,12 +15,10 @@ Le workflow GitHub Actions [`.github/workflows/veille.yml`](.github/workflows/ve
 ## Exécution manuelle en local
 
 ```bash
-python -m agents.veille_ia
-python -m agents.veille_cyber
-python -m agents.veille_html
+python -m agents.orchestrateur
 ```
 
-Puis ouvrir `veille/index.html` dans un navigateur.
+L'orchestrateur lance la veille IA, la veille cybersécurité, puis ne génère le HTML dans `veille/` que si des fichiers `data/veille_*.json` sont présents. Les agents individuels restent lançables séparément (`python -m agents.veille_ia`, etc.). Ouvrir ensuite `veille/index.html` dans un navigateur.
 
 ## Ajouter une source
 
@@ -29,7 +27,7 @@ Puis ouvrir `veille/index.html` dans un navigateur.
 ## Structure
 
 ```
-agents/            # les trois agents (bibliothèque standard uniquement)
+agents/            # orchestrateur + les trois agents (bibliothèque standard uniquement)
 data/              # sorties JSON des veilles
 veille/            # pages HTML générées (index.html + une page par veille)
 .github/workflows/ # planification lundi 9h
