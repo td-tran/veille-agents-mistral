@@ -1,0 +1,45 @@
+name: Veille hebdomadaire
+
+on:
+  schedule:
+    # Tous les lundi à 9h00 UTC (10h/11h heure de Paris selon la saison)
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille-hebdo
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Veille IA (JSON)
+        run: python -m agents.veille_ia
+
+      - name: Veille Cybersécurité (JSON)
+        run: python -m agents.veille_cyber
+
+      - name: Génération HTML dans /veille
+        run: python -m agents.veille_html
+
+      - name: Commit des résultats
+        run: |
+          git config user.name "veille-bot"
+          git config user.email "veille-bot@users.noreply.github.com"
+          git add data veille
+          if git diff --cached --quiet; then
+            echo "Aucun changement à commiter."
+          else
+            git commit -m "Veille automatique du $(date -u +%Y-%m-%d)"
+            git push
+          fi

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille hebdomadaire</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0;
+       background: #f4f5f7; color: #1c1e21; }
+.dark body, body { background: #f4f5f7; }
+header { background: #2b2f36; color: #fff; padding: 1.5rem 2rem; }
+header h1 { margin: 0; font-size: 1.4rem; }
+header p { margin: .3rem 0 0; opacity: .8; font-size: .9rem; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { background: #fff; border-radius: 10px; padding: 1.2rem 1.4rem; text-decoration: none;
+        color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.12); transition: transform .15s ease; }
+.card:hover { transform: translateY(-3px); }
+.card h2 { margin: 0 0 .4rem; font-size: 1.15rem; color: #4a3aff; }
+.card p { margin: 0; font-size: .9rem; opacity: .75; }
+article { background: #fff; border-radius: 10px; padding: 1rem 1.4rem; margin-bottom: 1rem;
+          box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+article h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+article h2 a { color: #1c1e21; text-decoration: none; }
+article h2 a:hover { color: #4a3aff; text-decoration: underline; }
+.meta { font-size: .8rem; opacity: .65; margin-bottom: .4rem; }
+.summary { font-size: .92rem; line-height: 1.45; }
+.back { display: inline-block; margin-bottom: 1.2rem; color: #4a3aff; text-decoration: none; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header><h1>Veille hebdomadaire</h1></header>
+<main>
+<p>Dernière génération : 11/12/2026 14:46 UTC</p>
+<div class="cards"><a class="card" href="veille_cybersecurite.html"><h2>Veille Cybersécurité</h2><p>30 articles — généré le 11/12/2026 14:46 UTC</p></a><a class="card" href="veille_ia.html"><h2>Veille IA</h2><p>30 articles — généré le 11/12/2026 14:46 UTC</p></a></div>
+</main>
+</body>
+</html>
